@@ -8,7 +8,7 @@ It adds the `init`, `dev`, `build` and `build-debug` commands to the `Command Pa
 
 ## JSON validation
 
-The extension automatically pulls the [latest config schema](https://github.com/tauri-apps/tauri/blob/dev/tooling/cli/schema.json) so VS Code can display documentation and autocomplete.
+The extension reads the config schema from the project's `@tauri-apps/cli` package or the matching `tauri-build` release, so VS Code can display documentation and autocomplete. The v2 schema is published at [schema.tauri.app/config/2](https://schema.tauri.app/config/2).
 
 # Contributing
 
