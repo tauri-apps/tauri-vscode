@@ -432,11 +432,33 @@ function __getPackageManagerCommand(projectPath: string): string | null {
 
   if (__useCargo()) return 'cargo'
 
-  vscode.window.showErrorMessage(
-    "Couldn't detect package manager for current project. Try running Tauri: Init Command"
-  )
+  __showMissingCliError(projectPath, isNodeProject)
 
   return null
+}
+
+function __showMissingCliError(projectPath: string, isNodeProject: boolean) {
+  if (isNodeProject) {
+    vscode.window.showErrorMessage(
+      "Couldn't find the Tauri CLI for this project. Add `@tauri-apps/cli` as a dev dependency (or run the `Tauri: Init` command) and try again."
+    )
+    return
+  }
+
+  const installAction = 'Install Tauri CLI'
+  vscode.window
+    .showErrorMessage(
+      "Couldn't find the Tauri CLI. Rust-only Tauri projects need it installed with `cargo install tauri-cli`.",
+      installAction
+    )
+    .then((selection) => {
+      if (selection === installAction) {
+        __runScript('cargo', ['install', 'tauri-cli'], {
+          cwd: projectPath,
+          noOutputWindow: true
+        })
+      }
+    })
 }
 
 interface RunOptions {
@@ -502,7 +524,9 @@ function __pickProjectAndRunTauriScript(
   }
 
   if (projectList.length === 0) {
-    vscode.window.showErrorMessage('Tauri project not found')
+    vscode.window.showErrorMessage(
+      'Tauri project not found. Open the folder that contains your `src-tauri` directory.'
+    )
     return
   }
 
