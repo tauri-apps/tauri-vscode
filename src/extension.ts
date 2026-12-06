@@ -424,8 +424,8 @@ function __getPackageManagerCommand(projectPath: string): string | null {
 
     if (
       __useNpm(projectPath) &&
-      packageJson.script &&
-      packageJson.script['tauri']
+      packageJson.scripts &&
+      packageJson.scripts['tauri']
     )
       return __getNpmCommand()
   }
